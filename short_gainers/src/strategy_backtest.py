@@ -208,6 +208,7 @@ def make_fig(curves: dict) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.dates  # noqa: F401
     SURF, INK, INK2, MUTED, GRID, BASE_ = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
     C1, C2, C3 = "#2a78d6", "#eb6834", "#1baf7a"
     plt.rcParams.update({"figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.facecolor": SURF,
@@ -226,8 +227,10 @@ def make_fig(curves: dict) -> None:
         ax.annotate(f"${s.iloc[-1]:,.0f}", (s.index[-1], s.iloc[-1]), xytext=(6, 0), textcoords="offset points",
                     va="center", fontsize=8.5, color=INK2)
     ax.set_yscale("log")
+    ax.set_yticks([5_000, 7_500, 10_000, 15_000, 20_000, 30_000, 45_000])
     ax.yaxis.set_major_formatter(money)
     ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
     ax.set_title("$10,000 USD account, 2010–2026 (variant A)", color=INK)
     ax.legend(loc="upper left", fontsize=8.5)
     ax = axes[1]
@@ -237,6 +240,8 @@ def make_fig(curves: dict) -> None:
         ax.annotate(f"${s.iloc[-1]:,.0f}", (s.index[-1], s.iloc[-1]), xytext=(6, 0), textcoords="offset points",
                     va="center", fontsize=8.5, color=INK2)
     ax.yaxis.set_major_formatter(money)
+    ax.xaxis.set_major_locator(matplotlib.dates.MonthLocator(bymonth=[1, 7]))
+    ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b %Y"))
     ax.set_title("$10,000 USD account, Dec 2023 – Nov 2026 (hourly data)", color=INK)
     ax.legend(loc="upper left", fontsize=8.5)
     for a in axes:

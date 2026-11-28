@@ -14,3 +14,4 @@ Thumbs.db
 short_gainers/data/raw/
 short_gainers/data/raw_yahoo/
 short_gainers/data/raw_intraday/
+short_gainers/live/.yf_cache/
