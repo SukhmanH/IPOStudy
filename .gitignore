@@ -15,3 +15,7 @@ short_gainers/data/raw/
 short_gainers/data/raw_yahoo/
 short_gainers/data/raw_intraday/
 short_gainers/live/.yf_cache/
+
+# adr_test raw downloads
+adr_test/data/raw/
+adr_test/data/cache/
