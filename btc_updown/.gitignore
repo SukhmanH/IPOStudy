@@ -4,4 +4,4 @@ data/trader_activity.json
 data/pm_btc15m*.jsonl
 data/*.log
 data/decisions.csv.gz
-btc_updown/data/live_*.csv
+data/live_*.csv
