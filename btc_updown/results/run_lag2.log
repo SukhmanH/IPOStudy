@@ -1,0 +1,90 @@
+LAG = 2s.  Student-t nu = 4.17 (std of standardized returns 1.002)
+  HAR tau= 1: b0=-5.15 b1=0.053 b5=0.210 b15=0.620  R2(log)=0.139
+  HAR tau= 5: b0=-4.21 b1=0.025 b5=0.098 b15=0.632  R2(log)=0.394
+  HAR tau=10: b0=-3.96 b1=0.017 b5=0.080 b15=0.612  R2(log)=0.459
+  HAR tau=15: b0=-3.78 b1=0.016 b5=0.078 b15=0.594  R2(log)=0.482
+
+Markets: end-rule 6431, twap-rule 11126;  quotes used: 233359
+  end-rule markets: Binance proxy agrees with actual resolution -- end spot vs start spot 97.4%, last-60s TWAP vs prior-60s TWAP 94.4%
+  twap-rule markets: Binance proxy agrees with actual resolution -- end spot vs start spot 93.5%, last-60s TWAP vs prior-60s TWAP 98.4%
+
+Forecast accuracy, out-of-sample, model and market measured at the same instant (lower = better)
+  regime forecast                 Brier  LogLoss       n
+  end    Polymarket mid          0.1540   0.4631   29683
+  end    model as posted         0.1569   0.4735   29683
+  end    naive const-vol normal  0.1595   0.4948   29683
+  end    logistic blend logit(P_up) = +0.013 + 0.876*logit(market) + 0.246*logit(model)   (model coef t = 6.1; clustered by market this t is overstated)
+  twap   Polymarket mid          0.1606   0.4789  146527
+  twap   model as posted         0.1639   0.4902  146527
+  twap   model TWAP-adjusted     0.1590   0.4769  146527
+  twap   naive const-vol normal  0.1661   0.5423  146527
+  twap   logistic blend logit(P_up) = -0.031 + 0.514*logit(market) + 0.521*logit(model)   (model coef t = 39.2; clustered by market this t is overstated)
+
+Trading: $1-payout contracts, first qualifying quote per market, held to settlement.
+cost = ask + taker fee.  edge = modeled edge (c).  pnl = realized profit per contract (c).
+  regime sample model      thr trades  win%  cost  edge    pnl      t   ROI%      pnl 95% CI
+  end    IS     posted    0.00   4211  49.5  0.50   2.6  -0.06  -0.08  -0.12  [-1.59, 1.39]
+  end    IS     posted    0.02   4050  47.2  0.47   4.2   0.29   0.41   0.62  [-1.08, 1.70]
+  end    IS     posted    0.03   3769  46.2  0.45   5.1   1.04   1.43   2.31  [-0.35, 2.44]
+  end    IS     posted    0.05   2863  43.9  0.42   7.4   1.49   1.83   3.51  [-0.13, 3.12]
+  end    IS     posted    0.08   1565  44.2  0.40  11.0   3.84   3.46   9.52  [ 1.61, 5.80]
+  end    IS     posted    0.12    647  46.1  0.40  15.9   5.93   3.27  14.79  [ 2.32, 9.46]
+  end    IS     naive     0.00   4211  58.4  0.59   7.3  -0.46  -0.62  -0.78  [-1.87, 1.09]
+  end    IS     naive     0.02   4186  59.7  0.60   8.5  -0.16  -0.22  -0.26  [-1.64, 1.28]
+  end    IS     naive     0.03   4113  60.0  0.60   9.3  -0.41  -0.56  -0.67  [-1.75, 1.05]
+  end    IS     naive     0.05   3842  61.0  0.61  10.9  -0.10  -0.14  -0.17  [-1.60, 1.34]
+  end    IS     naive     0.08   3244  62.4  0.63  13.7  -0.26  -0.33  -0.42  [-1.81, 1.28]
+  end    IS     naive     0.12   2389  64.3  0.65  17.2  -0.24  -0.25  -0.37  [-2.18, 1.50]
+  end    OOS    posted    0.00   2205  45.8  0.46   3.3   0.28   0.28   0.62  [-1.69, 2.12]
+  end    OOS    posted    0.02   2174  42.7  0.42   4.9   0.59   0.59   1.39  [-1.48, 2.47]
+  end    OOS    posted    0.03   2099  41.4  0.41   5.9   0.78   0.79   1.93  [-1.19, 2.82]
+  end    OOS    posted    0.05   1834  40.4  0.38   7.8   2.48   2.40   6.54  [ 0.47, 4.46]
+  end    OOS    posted    0.08   1220  40.5  0.37  11.2   3.96   3.14  10.85  [ 1.68, 6.49]
+  end    OOS    posted    0.12    606  40.9  0.36  16.2   5.41   2.99  15.24  [ 1.87, 8.80]
+  end    OOS    naive     0.00   2205  51.5  0.52   4.8  -0.62  -0.61  -1.20  [-2.71, 1.38]
+  end    OOS    naive     0.02   2184  51.9  0.52   6.4   0.34   0.34   0.66  [-1.63, 2.45]
+  end    OOS    naive     0.03   2132  52.3  0.51   7.3   1.12   1.11   2.19  [-0.70, 3.15]
+  end    OOS    naive     0.05   1954  50.4  0.49   9.2   1.03   0.99   2.09  [-0.93, 3.26]
+  end    OOS    naive     0.08   1552  50.0  0.47  12.2   3.15   2.76   6.72  [ 0.82, 5.27]
+  end    OOS    naive     0.12   1019  46.3  0.45  16.4   1.59   1.15   3.55  [-1.25, 4.39]
+  twap   OOS    posted    0.00  11120  49.3  0.48   4.9   1.24   2.75   2.59  [ 0.37, 2.14]
+  twap   OOS    posted    0.02  11039  48.9  0.47   6.4   1.84   4.11   3.92  [ 0.88, 2.73]
+  twap   OOS    posted    0.03  10876  48.5  0.46   7.2   2.23   4.97   4.82  [ 1.41, 3.08]
+  twap   OOS    posted    0.05  10143  48.4  0.45   9.0   3.78   8.21   8.47  [ 2.88, 4.68]
+  twap   OOS    posted    0.08   8464  47.3  0.42  12.4   5.14  10.26  12.20  [ 4.21, 6.11]
+  twap   OOS    posted    0.12   5981  46.6  0.39  17.4   7.51  12.59  19.22  [ 6.30, 8.59]
+  twap   OOS    twap-adj  0.00  11119  53.4  0.52   3.7   1.81   4.00   3.50  [ 0.92, 2.67]
+  twap   OOS    twap-adj  0.02  10984  54.9  0.51   5.5   3.72   8.36   7.27  [ 2.90, 4.52]
+  twap   OOS    twap-adj  0.03  10716  55.0  0.51   6.5   4.27   9.59   8.42  [ 3.39, 5.18]
+  twap   OOS    twap-adj  0.05   9637  55.5  0.50   8.7   5.67  12.17  11.36  [ 4.72, 6.56]
+  twap   OOS    twap-adj  0.08   7323  56.8  0.48  12.6   8.36  15.66  17.27  [ 7.36, 9.39]
+  twap   OOS    twap-adj  0.12   4479  58.5  0.46  18.3  12.76  18.39  27.89  [11.35,14.12]
+  twap   OOS    naive     0.00  11120  57.1  0.56   7.8   0.73   1.61   1.29  [-0.17, 1.56]
+  twap   OOS    naive     0.02  11091  58.0  0.57   9.2   1.49   3.33   2.63  [ 0.59, 2.30]
+  twap   OOS    naive     0.03  11016  58.4  0.56  10.0   1.92   4.30   3.40  [ 1.10, 2.81]
+  twap   OOS    naive     0.05  10663  59.0  0.57  11.6   2.38   5.31   4.21  [ 1.51, 3.29]
+  twap   OOS    naive     0.08   9714  59.8  0.57  14.4   3.19   6.87   5.64  [ 2.30, 4.13]
+  twap   OOS    naive     0.12   7989  61.4  0.57  18.3   4.86   9.55   8.60  [ 3.86, 5.84]
+
+Modeled vs realized edge, all OOS quotes (not one-per-market), best side per quote:
+  end / p_posted
+    modeled edge (-1.0, 0.0]   n=  7840   modeled  -0.87c   realized  -1.73c
+    modeled edge (0.0, 0.02]   n=  8037   modeled   0.93c   realized  -1.55c
+    modeled edge (0.02, 0.05]  n=  7271   modeled   3.35c   realized  -1.81c
+    modeled edge (0.05, 0.1]   n=  4738   modeled   6.92c   realized  -1.02c
+    modeled edge (0.1, 0.2]    n=  1515   modeled  12.99c   realized   2.54c
+    modeled edge (0.2, 1.0]    n=   282   modeled  29.83c   realized   6.84c
+  twap / p_posted
+    modeled edge (-1.0, 0.0]   n= 29922   modeled  -0.81c   realized  -1.02c
+    modeled edge (0.0, 0.02]   n= 33231   modeled   0.93c   realized  -0.97c
+    modeled edge (0.02, 0.05]  n= 32027   modeled   3.37c   realized  -0.73c
+    modeled edge (0.05, 0.1]   n= 27958   modeled   7.13c   realized   0.79c
+    modeled edge (0.1, 0.2]    n= 16845   modeled  13.70c   realized   3.28c
+    modeled edge (0.2, 1.0]    n=  6544   modeled  31.30c   realized  11.05c
+  twap / p_twapadj
+    modeled edge (-1.0, 0.0]   n= 41191   modeled  -0.79c   realized  -1.13c
+    modeled edge (0.0, 0.02]   n= 39519   modeled   0.90c   realized  -0.56c
+    modeled edge (0.02, 0.05]  n= 32282   modeled   3.33c   realized   1.05c
+    modeled edge (0.05, 0.1]   n= 21341   modeled   7.02c   realized   3.36c
+    modeled edge (0.1, 0.2]    n=  8920   modeled  13.41c   realized   7.41c
+    modeled edge (0.2, 1.0]    n=  3274   modeled  33.08c   realized  20.85c

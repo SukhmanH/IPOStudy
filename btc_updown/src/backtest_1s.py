@@ -12,8 +12,9 @@ one entry per market (first quote where modeled edge >= threshold).
 
 Models:
   posted   : exactly the post -- terminal-price digital, p = 1 - T_nu(ln(K/S)/s_tau)
-  twap-adj : for TWAP-settled markets: Up iff mean of 1s prices over the window >= K.
-             effective strike from the elapsed part; remaining-average variance = v_tau / 3.
+  twap-adj : for TWAP-settled markets (from Aug 7 2026). Despite the wording, outcomes match
+             "60s TWAP over the final minute >= 60s TWAP over the minute before the start" 98.4%
+             of the time (vs 82.7% for a full-window average), so that rule is modeled.
 HAR coefficients (per integer tau) and nu are fit on Jun 1 - Jul 15 2026 only; everything after
 is out-of-sample.
 
@@ -79,30 +80,51 @@ for line in open(f"{D}/pm_all.jsonl"):
     m = json.loads(line)
     if m["up_won"] not in ("0", "1"): continue
     W = m["ts"]; up = int(m["up_won"])
-    if W + 900 >= START + len(px): continue
-    K = P(W); seg = px[W - START: W + 900 - START]
-    proxy.append((m["rule"], up, int(P(W + 900) >= K), int(seg.mean() >= K)))
+    if W + 901 >= START + len(px): continue
+    K = P(W); K60 = px[W - 60 - START: W - START].mean()          # spot and 60s-TWAP reference
+    proxy.append((m["rule"], up, int(P(W + 900) >= K),
+                  int(px[W + 840 - START: W + 900 - START].mean() >= K60)))
     for h in m["hist"]:
         q = h["t"]
         if not (W + 30 <= q <= W + 890): continue
-        rows.append((W, q, m["rule"], up, h["p"], K, (W + 900 - q) / 60, px[W - START: q - LAG - START + 1].sum(), q - LAG - W + 1))
-df = pd.DataFrame(rows, columns=["W", "q", "rule", "up", "mid", "K", "tau", "known_sum", "n_known"])
+        t = q - LAG
+        a = W + 840                                                 # start of final 60s TWAP
+        ks = px[a - START: t - START + 1].sum() if t >= a else 0.0
+        kn = t - a + 1 if t >= a else 0
+        rows.append((W, q, m["rule"], up, h["p"], K, K60, (W + 900 - q) / 60, ks, kn))
+df = pd.DataFrame(rows, columns=["W", "q", "rule", "up", "mid", "K", "K60", "tau", "known_sum", "n_known"])
 pr = pd.DataFrame(proxy, columns=["rule", "up", "end", "twap"])
 Tq = (df.q - LAG).values
 df["S"] = P(Tq)
 df["v"] = v_hat(Tq, df.tau.values)
 s = np.sqrt(df.v * (NU - 2) / NU)
 df["p_posted"] = 1 - stats.t.cdf(np.log(df.K / df.S) / s, NU)
-need = 900 * df.K - df.known_sum; n_rem = 900 - df.n_known
-s_avg = np.sqrt(df.v / 3 * (NU - 2) / NU)
-df["p_twapadj"] = np.where(need <= 0, 1.0, 1 - stats.t.cdf(np.log(np.clip(need, 1e-9, None) / (n_rem * df.S)) / s_avg, NU))
+# TWAP rule (verified against outcomes): Up iff mean(BTC over last 60s of window) >= mean(BTC over 60s before start).
+# Before the last minute: variance = v * (tau - 1 + 1/3) / tau.  Inside it: effective strike from the elapsed part,
+# variance of the remaining average = v / 3.
+tau_eff = (df.q - LAG - (df.W + 900)).abs() / 60.0                  # remaining minutes from the info time
+in_last = df.n_known > 0
+v_pre = df.v * np.clip(tau_eff - 2 / 3, 1 / 3, None) / np.clip(tau_eff, 1e-6, None)
+s_pre = np.sqrt(v_pre * (NU - 2) / NU)
+p_pre = 1 - stats.t.cdf(np.log(df.K60 / df.S) / s_pre, NU)
+need = 60 * df.K60 - df.known_sum; n_rem = (60 - df.n_known).clip(lower=1)
+s_in = np.sqrt(df.v / 3 * (NU - 2) / NU)
+p_in = np.where(need <= 0, 1.0, 1 - stats.t.cdf(np.log(np.clip(need, 1e-9, None) / (n_rem * df.S)) / s_in, NU))
+df["p_twapadj"] = np.where(in_last, p_in, p_pre)
+# Baseline without HAR or fat tails: constant per-minute variance (training median), normal cdf, correct rule.
+V1 = np.nanmedian(rv_back(Ttr, 1))
+vc = V1 * df.tau
+pre_c = 1 - stats.norm.cdf(np.log(df.K60 / df.S) / np.sqrt(vc * np.clip(tau_eff - 2 / 3, 1 / 3, None) / np.clip(tau_eff, 1e-6, None)))
+in_c = np.where(need <= 0, 1.0, 1 - stats.norm.cdf(np.log(np.clip(need, 1e-9, None) / (n_rem * df.S)) / np.sqrt(vc / 3)))
+end_c = 1 - stats.norm.cdf(np.log(df.K / df.S) / np.sqrt(vc))
+df["p_naive"] = np.where(df.rule == "twap", np.where(in_last, in_c, pre_c), end_c)
 df["oos"] = df.W >= TRAIN_END
 df = df[df.mid.between(0.005, 0.995)]
 
 say(f"\nMarkets: end-rule {pr[pr.rule=='end'].shape[0]}, twap-rule {pr[pr.rule=='twap'].shape[0]};  quotes used: {len(df)}")
 for rule in ["end", "twap"]:
     p = pr[pr.rule == rule]
-    say(f"  {rule}-rule markets: Binance proxy agrees with actual resolution -- end-price rule {100*(p.end==p.up).mean():.1f}%, TWAP rule {100*(p.twap==p.up).mean():.1f}%")
+    say(f"  {rule}-rule markets: Binance proxy agrees with actual resolution -- end spot vs start spot {100*(p.end==p.up).mean():.1f}%, last-60s TWAP vs prior-60s TWAP {100*(p.twap==p.up).mean():.1f}%")
 
 def brier(p, y): return np.mean((p - y) ** 2)
 def ll(p, y): p = np.clip(p, 1e-4, 1 - 1e-4); return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
@@ -114,6 +136,7 @@ for rule in ["end", "twap"]:
     if len(d) < 100: continue
     cands =[("Polymarket mid", d.mid), ("model as posted", d.p_posted)]
     if rule == "twap": cands.append(("model TWAP-adjusted", d.p_twapadj))
+    cands.append(("naive const-vol normal", d.p_naive))
     for name, p in cands:
         cal.append((rule, name, brier(p, d.up), ll(p, d.up), len(d)))
         say(f"  {rule:6s} {name:22s} {cal[-1][2]:7.4f} {cal[-1][3]:8.4f} {len(d):7d}")
@@ -151,7 +174,7 @@ res = []
 rng = np.random.default_rng(0)
 for rule, samp, sel in [("end", "IS", ~df.oos), ("end", "OOS", df.oos), ("twap", "OOS", df.oos)]:
     d = df[(df.rule == rule) & sel]
-    for mname, pcol in [("posted", "p_posted")] + ([("twap-adj", "p_twapadj")] if rule == "twap" else []):
+    for mname, pcol in [("posted", "p_posted")] + ([("twap-adj", "p_twapadj")] if rule == "twap" else []) + [("naive", "p_naive")]:
         for thr in THRESHOLDS:
             t = trade(d, pcol, thr)
             if len(t) < 20: continue
