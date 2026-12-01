@@ -1,0 +1,27 @@
+Live window 1796149800: 608 book samples; median spread 1.0c
+Lead/lag, live book vs Coinbase BTC (10-second changes): corr(dz[t, t+10], dBTC[t-L, t+10-L])
+   L= -5s  corr=0.524
+   L= -2s  corr=0.687
+   L=  0s  corr=0.690
+   L=  1s  corr=0.613
+   L=  2s  corr=0.530
+   L=  3s  corr=0.440
+   L=  5s  corr=0.304
+   L=  8s  corr=0.124
+   L= 10s  corr=0.044
+   L= 15s  corr=0.006
+   L= 20s  corr=-0.045
+   L= 30s  corr=-0.008
+  -> live book best explained by BTC 0s earlier
+prices-history snapshots in window: 14
+Snapshot vs live-book mid at stamp+offset: mean |diff| (c)
+   offset  -30s  1.66c  (n=13)
+   offset  -20s  1.76c  (n=11)
+   offset  -15s  1.05c  (n=12)
+   offset  -10s  0.35c  (n=12)
+   offset   -5s  1.40c  (n=12)
+   offset   -2s  2.05c  (n=12)
+   offset    0s  2.08c  (n=12)
+   offset    2s  2.18c  (n=12)
+   offset    5s  2.76c  (n=12)
+Best ask size: median 401 shares (~$326); depth within 3c of best ask: median $2739
