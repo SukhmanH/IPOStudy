@@ -1,0 +1,30 @@
+
+Markets: {'end': 2293}  (end-rule 2026-06-01..2026-06-24, twap-rule NaT..NaT)
+Coinbase proxy vs actual Polymarket resolution: end-rule 0.983, twap-rule (TWAP proxy) nan, twap-rule (end-price proxy) nan
+
+Forecast accuracy at decision time (out-of-sample, rows with a market quote):
+regime forecast                 Brier  LogLoss   n
+end    market mid (after T)       nan      nan   0
+end    model as posted            nan      nan   0
+twap   market mid (after T)       nan      nan   0
+twap   model as posted            nan      nan   0
+twap   model TWAP-adjusted        nan      nan   0
+
+Trading results: $1-payout contracts, one entry per market, held to settlement
+pnl/ct = average profit per contract in cents (after half-spread + fee). t = t-stat of mean.
+regime sample model        fill    thr trades  win% avg cost  edge  pnl/ct      t   ROI%
+end   IS   posted       next   0.00   2292  45.2    0.452   7.0    0.05   0.05   0.10
+end   IS   posted       next   0.02   2284  43.7    0.439   8.8   -0.19  -0.19  -0.43
+end   IS   posted       next   0.03   2263  42.6    0.431   9.7   -0.59  -0.62  -1.38
+end   IS   posted       next   0.05   2190  40.4    0.418  11.7   -1.41  -1.47  -3.38
+end   IS   posted       next   0.08   2000  38.0    0.392  14.9   -1.18  -1.19  -3.01
+end   IS   posted       stale  0.00   2292  52.6    0.512   4.2    1.38   1.39   2.70
+end   IS   posted       stale  0.02   2264  53.6    0.506   6.3    2.96   3.03   5.84
+end   IS   posted       stale  0.03   2204  53.9    0.503   7.3    3.64   3.72   7.24
+end   IS   posted       stale  0.05   1958  54.3    0.499   9.9    4.39   4.26   8.79
+end   IS   posted       stale  0.08   1508  56.2    0.486  13.7    7.63   6.55  15.70
+
+Realized vs modeled edge (OOS, next-quote fill, threshold 0, by modeled-edge bucket):
+  end / p_posted:
+  twap / p_posted:
+  twap / p_twapadj:

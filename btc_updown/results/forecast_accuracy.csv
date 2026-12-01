@@ -1,0 +1,6 @@
+rule,forecast,brier,logloss,n
+end,market mid (after T),,,0
+end,model as posted,,,0
+twap,market mid (after T),,,0
+twap,model as posted,,,0
+twap,model TWAP-adjusted,,,0
