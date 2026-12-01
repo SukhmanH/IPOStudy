@@ -188,6 +188,8 @@ def settle(all_days: list[pd.Timestamp]) -> list[str]:
     eq = load_equity()
     done = set(led["signal_date"]) if len(led) else set()
     for f in sorted(SIG.glob("*.csv")):
+        if "_" in f.stem:  # skip *_candidates.csv
+            continue
         sdate = pd.Timestamp(f.stem)
         if f.stem in done:
             continue
