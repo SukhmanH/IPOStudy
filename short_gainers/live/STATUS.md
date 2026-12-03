@@ -1,47 +1,43 @@
 # Day-2 Opening Fade: paper trading
 
-Updated 2026-12-02 17:08 ET. **Paper only.** No orders are placed anywhere.
+Updated 2026-12-03 17:09 ET. **Paper only.** No orders are placed anywhere.
 
-## Short list for the session after Wed Dec 02, 2026
+## Short list for the session after Thu Dec 03, 2026
 
 Short at the 9:30 open; skip if it opens under $5 or 10%+ below yesterday's close.
 Cover at 10:30 (B) or at the close (A). Size: 3% of the account per name.
 
 | # | Ticker | Name | Gain | Close | $ traded | Paper size (B) |
 |---|---|---|---|---|---|---|
-| 1 | JEM | 707 Cayman Holdings Limited Ordinary Shares | +127.7% | $31.94 | $607M | $295 |
-| 2 | CBIO | Crescent Biopharma Inc. Common Stock | +23.4% | $26.48 | $20M | $295 |
-| 3 | SMMT | Summit Therapeutics Inc. Common Stock  | +17.9% | $27.69 | $712M | $295 |
-| 4 | UMAC | Unusual Machines Inc. Common Stock | +16.1% | $12.75 | $65M | $295 |
-| 5 | INFQ | Infleqtion Inc. Common Stock | +13.9% | $9.18 | $99M | $295 |
-| 6 | WYFI | WhiteFiber Inc. Ordinary Shares | +12.7% | $9.75 | $20M | $295 |
-| 7 | BYND | Beyond Meat Inc. Common Stock | +12.6% | $6.18 | $24M | $295 |
-| 8 | USAR | USA Rare Earth Inc. Class A Common Stock | +11.7% | $8.14 | $247M | $295 |
-| 9 | EROC | ERock Inc. Class A Common Stock | +11.3% | $7.36 | $30M | $295 |
+| 1 | ARQQ | Arqit Quantum Inc. Ordinary Shares | +39.1% | $26.05 | $229M | $292 |
+| 2 | QNT | Quantinuum Inc. Class A Common Stock | +27.6% | $56.15 | $683M | $292 |
+| 3 | SILC | Silicom Ltd Ordinary Shares | +15.2% | $38.00 | $45M | $292 |
+| 4 | WYFI | WhiteFiber Inc. Ordinary Shares | +14.8% | $11.19 | $29M | $292 |
+| 5 | INFQ | Infleqtion Inc. Common Stock | +10.0% | $10.10 | $225M | $292 |
 
 ## Paper results so far
 
 | Variant | Equity | Return | Trades | Winners |
 |---|---|---|---|---|
-| B: cover at 10:30 | $9,841.40 | -1.59% | 19 | 26% |
-| A: cover at the close | $9,551.92 | -4.48% | 19 | 26% |
+| B: cover at 10:30 | $9,718.98 | -2.81% | 26 | 23% |
+| A: cover at the close | $9,429.72 | -5.70% | 26 | 23% |
 
 Last settled trades:
 
 | Trade day | Ticker | Open | 10:30 | Close | B | A |
 |---|---|---|---|---|---|---|
-| 2026-12-01 | SIMO | $172.87 | $166.67 | $176.24 | +9.09 | -6.57 |
-| 2026-12-02 | BNAI | $17.55 | $15.09 | $16.19 | +40.81 | +21.90 |
-| 2026-12-02 | SLGL | $250.00 | $250.49 | $241.96 | -1.32 | +8.66 |
-| 2026-12-02 | SHAZ | $24.79 | $25.16 | $27.12 | -5.18 | -28.20 |
-| 2026-12-02 | BE | $219.20 | $220.10 | $225.79 | -1.97 | -9.52 |
-| 2026-12-02 | SMMT | $24.15 | $25.77 | $27.69 | -20.70 | -43.56 |
-| 2026-12-02 | CBIO | $21.36 | $23.02 | $26.48 | -23.79 | -70.77 |
 | 2026-12-02 | WYFI | $8.48 | $9.07 | $9.75 | -20.64 | -44.50 |
 | 2026-12-02 | AMPX | $7.58 | $7.48 | $7.50 | +3.16 | +2.34 |
 | 2026-12-02 | AEVA | $10.46 | $10.85 | $11.24 | -11.81 | -22.53 |
+| 2026-12-03 | SMMT | $27.30 | $28.21 | $28.32 | -10.37 | -11.43 |
+| 2026-12-03 | UMAC | $12.55 | $13.52 | $13.86 | -23.57 | -30.64 |
+| 2026-12-03 | INFQ | $9.67 | $10.39 | $10.10 | -22.58 | -13.47 |
+| 2026-12-03 | WYFI | $9.81 | $10.33 | $11.19 | -16.53 | -41.04 |
+| 2026-12-03 | BYND | $6.02 | $6.65 | $6.50 | -31.63 | -23.58 |
+| 2026-12-03 | USAR | $8.13 | $8.07 | $8.00 | +1.61 | +3.85 |
+| 2026-12-03 | EROC | $7.78 | $8.27 | $7.92 | -19.35 | -5.89 |
 
-Today: 2026-12-02: 9 paper shorts settled, A -186.18 USD, B -41.45 USD
+Today: 2026-12-03: 7 paper shorts settled, A -122.20 USD, B -122.42 USD
 
 Before trading real money: confirm Wealthsimple can borrow each name (locate), trade from the
 USD account (the CAD account's 1.5% fee per order erases the edge), and record your real fills.
